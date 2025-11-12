@@ -20,4 +20,10 @@ const startGame = () => {
     timerId = setTimeout(changeGameScreen, 10000);
 };
 
+const stopGame = () => {
+    console.log("stop game");
+    clearInterval(timerId);
+};
+
 startBtn.addEventListener("click", startGame);
+stopBtn.addEventListener("click", stopGame);
