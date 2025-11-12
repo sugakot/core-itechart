@@ -20,7 +20,14 @@ main {
 #game-field {
     width: 320px;
     height: 180px;
-    background-color: red;
     display: grid;
     place-items: center;
+}
+
+.red {
+    background-color: red;
+}
+
+.green {
+    background-color: green;
 }
