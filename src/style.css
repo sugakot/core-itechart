@@ -31,3 +31,9 @@ main {
 .green {
     background-color: green;
 }
+
+.disabled {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

@@ -1,4 +1,4 @@
-import type { GameState } from "./types";
+import type { GameState } from "./utils/types";
 
 const startBtn = document.getElementById("start-btn") as HTMLButtonElement | null;
 const stopBtn = document.getElementById("stop-btn") as HTMLButtonElement | null;
@@ -19,9 +19,17 @@ const changeGameScreen = (state: GameState) => {
     gameField?.classList.toggle("green", isActive);
 };
 
+const changeStartBtnDisability = (state: GameState) => {
+    let isDisabled = state == "active";
+
+    startBtn?.classList.toggle("disabled", isDisabled);
+};
+
 const startGame = () => {
     console.log("start game");
     timerId = window.setTimeout(() => changeGameScreen("active"), 10000);
+
+    changeStartBtnDisability("active");
 };
 
 const stopGame = () => {
@@ -31,11 +39,13 @@ const stopGame = () => {
 };
 
 const restartGame = () => {
+    console.log("stop game");
     if (timerId) {
         clearInterval(timerId);
         timerId = undefined;
     }
 
+    changeStartBtnDisability("initial");
     changeGameScreen("initial");
 };
 
