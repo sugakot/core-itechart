@@ -1,3 +1,4 @@
+import { generateTimerDuration, getCurrentTime } from "./utils/timerHelper";
 import type { GameState } from "./utils/types";
 
 const startBtn = document.getElementById("start-btn") as HTMLButtonElement | null;
@@ -11,42 +12,70 @@ if (!startBtn || !stopBtn || !restartBtn || !gameField) {
 }
 
 let timerId: number | undefined;
+let startTime: number | undefined;
+let duration: number;
+let clickTime: number | undefined;
 
-const changeGameScreen = (state: GameState) => {
-    let isActive = state == "active";
+const showResults = (reactionTime: number): void => {
+    if (reactionTime < duration) {
+        window.alert("Click too soon");
+    } else {
+        const actualReaction = reactionTime - duration;
+        window.alert(`Reaction time: ${actualReaction} ms`);
+    }
+};
+
+const updateGameScreen = (state: GameState): void => {
+    let isActive = state === "active";
 
     gameField?.classList.toggle("red", !isActive);
     gameField?.classList.toggle("green", isActive);
 };
 
-const changeStartBtnDisability = (state: GameState) => {
-    let isDisabled = state == "active";
+const updateStartButton = (state: GameState): void => {
+    let isDisabled = state === "active";
 
     startBtn?.classList.toggle("disabled", isDisabled);
 };
 
 const startGame = () => {
-    console.log("start game");
-    timerId = window.setTimeout(() => changeGameScreen("active"), 10000);
+    duration = generateTimerDuration();
+    startTime = getCurrentTime();
 
-    changeStartBtnDisability("active");
+    timerId = window.setTimeout(() => updateGameScreen("active"), duration);
+
+    updateStartButton("active");
 };
 
 const stopGame = () => {
-    console.log("stop game");
-    window.clearInterval(timerId);
-    timerId = undefined;
+    if (!startTime || timerId === undefined) {
+        return;
+    }
+
+    clickTime = getCurrentTime();
+    const elapsedTime = clickTime - startTime;
+
+    if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+        timerId = undefined;
+    }
+
+    showResults(elapsedTime);
 };
 
 const restartGame = () => {
     console.log("stop game");
-    if (timerId) {
-        clearInterval(timerId);
+
+    if (timerId !== undefined) {
+        window.clearTimeout(timerId);
         timerId = undefined;
     }
 
-    changeStartBtnDisability("initial");
-    changeGameScreen("initial");
+    startTime = undefined;
+    clickTime = undefined;
+
+    updateStartButton("initial");
+    updateGameScreen("initial");
 };
 
 startBtn?.addEventListener("click", startGame);
