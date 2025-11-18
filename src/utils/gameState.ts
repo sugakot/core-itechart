@@ -84,7 +84,7 @@ const stopGame = (): void => {
     }
 
     const clickTime = getCurrentTime();
-    const reactionTime = clickTime - startTime!;
+    const reactionTime = Math.max(0, clickTime - startTime!);
 
     setState(GameState.Finished);
     showResults(reactionTime);
