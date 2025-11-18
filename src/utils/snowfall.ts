@@ -2,7 +2,10 @@ import { generateInt, generateFloat } from "./random.js";
 
 const snow = document.querySelector(".snow") as HTMLDivElement;
 
-const SNOWFLAKE_COUNT = 200;
+const isMobile = (): boolean => window.innerWidth <= 768;
+
+const SNOWFLAKE_COUNT = isMobile() ? 50 : 200;
+
 const ANIMATION_DURATION = { min: 20, max: 30 };
 const FONT_SIZE = { min: 0.7, max: 1.5 };
 
