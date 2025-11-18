@@ -17,6 +17,7 @@ let startTime: number | null = null;
 let duration: number | null = null;
 
 const setState = (newState: GameState): void => {
+    if (currentState === newState) return;
     currentState = newState;
     updateUI();
 };
