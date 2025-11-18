@@ -23,6 +23,12 @@ const setState = (newState: GameState): void => {
     updateUI();
 };
 
+const setBtnDisabled = (btn: HTMLButtonElement | null, isDisabled: boolean): void => {
+    if (!btn) return;
+    btn.disabled = isDisabled;
+    btn.classList.toggle(CssClass.Disabled, isDisabled);
+};
+
 const updateUI = (): void => {
     if (!gameField) return;
 
@@ -32,29 +38,29 @@ const updateUI = (): void => {
         case GameState.Initial:
             gameField?.classList.add(CssClass.GameFieldRed);
             gameField.innerText = "Click 'Start' to play the game";
-            startBtn?.classList.remove(CssClass.Disabled);
-            stopBtn?.classList.add(CssClass.Disabled);
+            setBtnDisabled(startBtn, false);
+            setBtnDisabled(stopBtn, true);
             break;
 
         case GameState.Waiting:
             gameField?.classList.add(CssClass.GameFieldRed);
             gameField.innerText = "Wait...";
-            startBtn?.classList.add(CssClass.Disabled);
-            stopBtn?.classList.add(CssClass.Disabled);
+            setBtnDisabled(startBtn, true);
+            setBtnDisabled(stopBtn, true);
             break;
 
         case GameState.Active:
             gameField?.classList.add(CssClass.GameFieldYellow);
             gameField.innerText = "Click now!";
-            startBtn?.classList.add(CssClass.Disabled);
-            stopBtn?.classList.remove(CssClass.Disabled);
+            setBtnDisabled(startBtn, true);
+            setBtnDisabled(stopBtn, false);
             break;
 
         case GameState.Finished:
             gameField?.classList.add(CssClass.GameFieldYellow);
             gameField.innerText = "Game over! Click 'Restart' to play again.";
-            startBtn?.classList.add(CssClass.Disabled);
-            stopBtn?.classList.add(CssClass.Disabled);
+            setBtnDisabled(startBtn, true);
+            setBtnDisabled(stopBtn, true);
             break;
     }
 };
