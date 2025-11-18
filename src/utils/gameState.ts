@@ -1,5 +1,5 @@
 import { generateTimerDuration, getCurrentTime } from "./timerHelper.js";
-import { GameState } from "../types/types.js";
+import { GameState, CssClass } from "../types/types.js";
 
 const startBtn = document.getElementById("start-btn") as HTMLButtonElement | null;
 const stopBtn = document.getElementById("stop-btn") as HTMLButtonElement | null;
@@ -24,35 +24,35 @@ const setState = (newState: GameState): void => {
 const updateUI = (): void => {
     if (!gameField) return;
 
-    gameField.classList.remove("game-field--red", "game-field--yellow");
+    gameField.classList.remove(CssClass.GameFieldRed, CssClass.GameFieldYellow);
 
     switch (currentState) {
         case GameState.Initial:
-            gameField?.classList.add("game-field--red");
+            gameField?.classList.add(CssClass.GameFieldRed);
             gameField.innerText = "Click 'Start' to play the game";
-            startBtn?.classList.remove("disabled");
-            stopBtn?.classList.add("disabled");
+            startBtn?.classList.remove(CssClass.Disabled);
+            stopBtn?.classList.add(CssClass.Disabled);
             break;
 
         case GameState.Waiting:
-            gameField?.classList.add("game-field--red");
+            gameField?.classList.add(CssClass.GameFieldRed);
             gameField.innerText = "Wait...";
-            startBtn?.classList.add("disabled");
-            stopBtn?.classList.add("disabled");
+            startBtn?.classList.add(CssClass.Disabled);
+            stopBtn?.classList.add(CssClass.Disabled);
             break;
 
         case GameState.Active:
-            gameField?.classList.add("game-field--yellow");
+            gameField?.classList.add(CssClass.GameFieldYellow);
             gameField.innerText = "Click now!";
-            startBtn?.classList.add("disabled");
-            stopBtn?.classList.remove("disabled");
+            startBtn?.classList.add(CssClass.Disabled);
+            stopBtn?.classList.remove(CssClass.Disabled);
             break;
 
         case GameState.Finished:
-            gameField?.classList.add("game-field--yellow");
+            gameField?.classList.add(CssClass.GameFieldYellow);
             gameField.innerText = "Game over! Click 'Restart' to play again.";
-            startBtn?.classList.add("disabled");
-            stopBtn?.classList.add("disabled");
+            startBtn?.classList.add(CssClass.Disabled);
+            stopBtn?.classList.add(CssClass.Disabled);
             break;
     }
 };

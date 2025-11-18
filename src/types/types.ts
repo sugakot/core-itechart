@@ -4,3 +4,9 @@ export enum GameState {
     Active = "active",
     Finished = "finished",
 }
+
+export enum CssClass {
+    Disabled = "disabled",
+    GameFieldRed = "game-field--red",
+    GameFieldYellow = "game-field--yellow",
+}
