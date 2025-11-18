@@ -8,7 +8,7 @@
         "skipLibCheck": true,
         "noEmit": false,
         "rootDir": "./src",
-        "outDir": "./src"
+        "outDir": "./dist"
     },
     "include": ["src/**/*"],
     "exclude": ["src/**/*.js"]
