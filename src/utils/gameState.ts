@@ -15,6 +15,7 @@ let currentState: GameState = GameState.Initial;
 let timerId: number | null = null;
 let startTime: number | null = null;
 let duration: number | null = null;
+let timerIds: number[] = [];
 
 const setState = (newState: GameState): void => {
     if (currentState === newState) return;
@@ -73,6 +74,7 @@ const startGame = (): void => {
     timerId = window.setTimeout(() => {
         setState(GameState.Active);
     }, duration);
+    timerIds.push(timerId);
 };
 
 const stopGame = (): void => {
@@ -91,6 +93,9 @@ const stopGame = (): void => {
 };
 
 const restartGame = (): void => {
+    timerIds.forEach((id) => window.clearTimeout(id));
+    timerIds = [];
+
     if (timerId !== null) {
         window.clearTimeout(timerId);
         timerId = null;
