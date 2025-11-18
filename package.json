@@ -4,7 +4,7 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
-        "build": "tsc && copy src\\*.html public\\ && copy src\\*.css public\\",
+        "build": "tsc && cp src/*.html public/ && cp src/*.css public/",
         "start": "npx http-server src -c-1"
     },
     "devDependencies": {
