@@ -36,12 +36,15 @@ main {
 #game-field {
     width: 640px;
     height: 360px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: white;
     font-weight: bold;
     font-size: 28px;
     border-radius: 8px;
+    transition: background-color 0.3s;
+    text-align: center;
 
     @media (max-width: 720px) {
         width: 480px;
@@ -132,4 +135,10 @@ main {
         transform: translateY(100vh) rotate(360deg);
         opacity: 0;
     }
+}
+
+#result {
+    color: #ba2021;
+    font-weight: bold;
+    font-size: 18px;
 }

@@ -1,9 +1,9 @@
-function getRndInteger(min: number, max: number): number {
+function generateInt(min: number, max: number): number {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function getRndFloat(min: number, max: number, decimals: number = 1): number {
+function generateFloat(min: number, max: number, decimals: number = 1): number {
     return Number((Math.random() * (max - min) + min).toFixed(decimals));
 }
 
-export { getRndInteger, getRndFloat };
+export { generateInt, generateFloat };
