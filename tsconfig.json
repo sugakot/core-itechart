@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "noEmit": false,
+        "rootDir": "./src",
+        "outDir": "./public"
+    },
+    "include": ["src/**/*"],
+    "exclude": ["src/**/*.js"]
+}
